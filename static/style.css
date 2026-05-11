@@ -1,0 +1,153 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+/* Styles..... */
+body{
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+
+}
+
+
+/* Navbar Styling */
+
+.navbar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand{
+    font-weight: 700;
+    color: #667eea important;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: #333 important;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover{
+    color: #667eea important;
+}
+
+/* Card Styling */
+.card{
+    border: none;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card-header{
+    border-bottom: none;
+    padding: 1rem;
+}
+.card-header.bg-primary {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+}
+
+.card-body {
+    padding: 2Irem;
+}
+
+
+.form-control, .input-group-text {
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+    padding: 0.75rem 1rem;
+}
+
+
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+
+.btn-primary {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 10px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+
+.btn-primary:hover {
+    background: linear-gradient(45deg, #764ba2, #667eea);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+
+/* Analysis Cards */
+.card.bg-info, .card.bg-success, .card.bg-warning, .card.bg-danger {
+    border: none;
+    border-radius: 15px;
+    transition: transform 0.3s ease,
+}
+
+.card.bg-info:hover, .card.bg-success:hover, .card.bg-warning:hover, .card.bg-danger:hover {
+    transform:scale(1.02)
+}
+
+
+/* Footer */
+
+.footer {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem 0;
+    margin-top: 3rem;
+    box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.1);
+
+}
+
+
+.footer p {
+    margin: 0;
+    color: #666;
+    font-weight: 300;
+}
+
+
+/* Alerts */
+.alert {
+    border-radius: 10px;
+    border: none;
+    padding: 1rem 1.5rem;
+}
+
+
+.alert-success {
+    background: linear-gradient(15deg, #84fab0 0%, #8fd3f4 100%);
+    color: #333;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1.5rem;
+    }
+
+
+    .display-6 {
+        font-size: 7.5rem;
+    }
+}

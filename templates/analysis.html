@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Fee Analysis{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Cost Structure Analysis</h4>
+                {% if current_user.is_authenticated %}
+                <p class="mb-0 mt-1"><i class="fas fa-user-check me-1"></i> Showing stats for: {{ current_user.username }}</p>
+                {% else %}
+                <p class="mb-0 mt-1"><i class="fas fa-globe me-1"></i> Showing global stats (all users)</p>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                <!-- Summary Cards -->
+                <div class="row text-center">
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-info text-white">
+                            <div class="card-body">
+                                <h6>Total Records</h6>
+                                <h3>{{ count }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-success text-white">
+                            <div class="card-body">
+                                <h6>Average Total</h6>
+                                <h3>${{ "%.2f"|format(avg) }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-warning text-white">
+                            <div class="card-body">
+                                <h6>Maximum</h6>
+                                <h3>${{ "%.2f"|format(max) }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-danger text-white">
+                            <div class="card-body">
+                                <h6>Minimum</h6>
+                                <h3>${{ "%.2f"|format(min) }}</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart Section -->
+                {% if count > 0 %}
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <h5 class="text-center mb-3">Average Cost Breakdown</h5>
+                        <canvas id="costChart" style="max-height: 400px;"></canvas>
+                    </div>
+                </div>
+                {% else %}
+                <div class="alert alert-warning mt-3">
+                    {% if current_user.is_authenticated %}
+                    No records yet for your account. Use the calculator to add some fees.
+                    {% else %}
+                    No records yet. <a href="/signup" class="alert-link">Sign up</a> or <a href="/login" class="alert-link">log in</a> to save personal records.
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if count > 0 %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('costChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Tuition', 'Hostel', 'Feeding', 'Transport'],
+                datasets: [{
+                    label: 'Average Cost ($)',
+                    data: [
+                        {{ avg_tuition }},
+                        {{ avg_hostel }},
+                        {{ avg_feeding }},
+                        {{ avg_transport }}
+                    ],
+                    backgroundColor: [
+                        'rgba(102, 126, 234, 0.7)',
+                        'rgba(118, 75, 162, 0.7)',
+                        'rgba(132, 250, 176, 0.7)',
+                        'rgba(143, 211, 244, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(102, 126, 234, 1)',
+                        'rgba(118, 75, 162, 1)',
+                        'rgba(132, 250, 176, 1)',
+                        'rgba(143, 211, 244, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Amount ($)'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Expense Category'
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endif %}
+{% endblock %}

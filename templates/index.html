@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Fee Calculator{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-calculator me-2"></i>Student Fee Calculator</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/calculate">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="tuition" class="form-label">Tuition Fee</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" step="0.01" class="form-control" id="tuition" name="tuition" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="hostel" class="form-label">Hostel Fee</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" step="0.01" class="form-control" id="hostel" name="hostel" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="feeding" class="form-label">Feeding Fee</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" step="0.01" class="form-control" id="feeding" name="feeding" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="transport" class="form-label">Transport Fee</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" step="0.01" class="form-control" id="transport" name="transport" required>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <label for="semester" class="form-label">Semester / Category (optional)</label>
+                            <input type="text" class="form-control" id="semester" name="semester" placeholder="e.g., Fall 2025">
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-calculator me-2"></i>Calculate Total
+                        </button>
+                    </div>
+                </form>
+
+                {% if total is defined %}
+                <div class="alert alert-success mt-4 text-center">
+                    <h5 class="alert-heading">Total Cost per Semester</h5>
+                    <p class="display-6">${{ "%.2f"|format(total) }}</p>
+                    {% if saved %}
+                        <span class="badge bg-success"><i class="fas fa-check"></i> Saved to CSV</span>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Calculations Section -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Calculations</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_records %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Tuition</th>
+                                <th>Hostel</th>
+                                <th>Feeding</th>
+                                <th>Transport</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for record in recent_records %}
+                            <tr>
+                                <td>{{ record.timestamp if record.timestamp else 'N/A' }}</td>
+                                <td>${{ "%.2f"|format(record.tuition|float) if record.tuition else '0.00' }}</td>
+                                <td>${{ "%.2f"|format(record.hostel|float) if record.hostel else '0.00' }}</td>
+                                <td>${{ "%.2f"|format(record.feeding|float) if record.feeding else '0.00' }}</td>
+                                <td>${{ "%.2f"|format(record.transport|float) if record.transport else '0.00' }}</td>
+                                <td><strong>${{ "%.2f"|format(record.total|float) if record.total else '0.00' }}</strong></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-database fa-4x text-muted mb-3"></i>
+                    <p class="lead text-muted">No calculations yet. Use the calculator above to add your first fee record.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
